@@ -1,0 +1,433 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+
+:root {
+    --bg-color: #0e0d0c;
+    --text-primary: #f0ece1;
+    --text-secondary: #a8a49c;
+    --accent: #b8667c;
+    --accent-hover: #e2879f;
+    --brutal-border: 1px solid rgba(240, 236, 225, 0.15);
+    
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'DM Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Noise (Awwwards texture trick) */
+.noise-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 4vw;
+}
+
+/* --------------------
+   NAVBAR BRUTALISTA
+   -------------------- */
+.brutal-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: var(--brutal-border);
+    position: relative;
+    z-index: 10;
+}
+
+.brutal-nav .logo {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.btn-outline {
+    border: 1px solid var(--text-primary);
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+}
+.btn-outline:hover {
+    background: var(--text-primary);
+    color: var(--bg-color) !important;
+}
+
+/* --------------------
+   HERO INMENSO
+   -------------------- */
+.brutal-hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+}
+
+.hero-top-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    border-top: var(--brutal-border);
+    padding-top: 1rem;
+}
+
+.massive-text {
+    font-family: var(--font-serif);
+    font-size: clamp(4rem, 11vw, 12rem);
+    line-height: 0.85;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 4rem;
+}
+
+.outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text-primary);
+    font-style: italic;
+}
+
+.hero-bottom-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    border-top: var(--brutal-border);
+    padding-top: 2rem;
+}
+
+.hero-bottom-info p {
+    max-width: 400px;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.hero-scroll {
+    text-align: right;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+}
+
+/* --------------------
+   CASOS DE ESTUDIO (Hover Reveal)
+   -------------------- */
+.projects-brutal {
+    position: relative;
+    padding: 8rem 0;
+    border-top: var(--brutal-border);
+    overflow: hidden;
+}
+
+/* Fondo Dinámico */
+.projects-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-image 0.2s;
+    z-index: 0;
+}
+.projects-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--bg-color);
+    opacity: 0.9;
+    z-index: 1;
+    transition: opacity 0.6s ease;
+}
+
+.projects-brutal.is-hovering .projects-bg {
+    opacity: 1;
+}
+.projects-brutal.is-hovering .projects-overlay {
+    opacity: 0.4;
+}
+
+.section-header-brutal h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 400;
+    margin-bottom: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: var(--brutal-border);
+    padding-bottom: 1rem;
+}
+.section-header-brutal h2 span {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.project-list-brutal {
+    list-style: none;
+}
+
+.project-item {
+    border-bottom: var(--brutal-border);
+    padding: 3rem 0;
+    position: relative;
+    cursor: pointer;
+    transition: padding 0.4s ease;
+}
+
+.project-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    pointer-events: none; /* Let hover hit the li */
+}
+
+.project-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 1;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s;
+}
+
+.project-category {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+}
+
+.project-details {
+    max-width: 500px;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    transition: opacity 0.4s ease, height 0.4s ease, margin 0.4s ease;
+    color: var(--text-secondary);
+}
+
+.project-item:hover {
+    padding: 4rem 0;
+}
+
+.project-item:hover .project-title {
+    transform: translateX(20px);
+    color: #fff;
+}
+
+.project-item:hover .project-details {
+    opacity: 1;
+    height: auto;
+    margin-top: 2rem;
+}
+
+.metrics-grid {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+}
+.metric strong {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1;
+}
+.metric span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+
+/* --------------------
+   SERVICIOS
+   -------------------- */
+.services-brutal {
+    padding: 8rem 0;
+}
+
+.services-grid-brutal {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+}
+
+.services-header h2 {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+
+.services-header p {
+    color: var(--text-secondary);
+    max-width: 300px;
+}
+
+.service-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.s-card {
+    border-top: var(--brutal-border);
+    padding-top: 2rem;
+}
+
+.s-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+.s-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* --------------------
+   FOOTER MASSIVE
+   -------------------- */
+.footer-brutal {
+    padding: 6rem 0 2rem 0;
+    border-top: var(--brutal-border);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6rem;
+}
+
+.massive-text-small {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 8vw, 8rem);
+    line-height: 0.9;
+    font-weight: 400;
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: right;
+}
+
+.hover-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    position: relative;
+    display: inline-block;
+}
+.hover-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+.hover-link:hover::after {
+    width: 100%;
+}
+
+.footer-bottom {
+    border-top: var(--brutal-border);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+}
+
+/* --------------------
+   RESPONSIVE
+   -------------------- */
+@media (max-width: 900px) {
+    .nav-links {
+        display: none; /* Simple fallback para móviles */
+    }
+    
+    .hero-bottom-info {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .services-grid-brutal {
+        grid-template-columns: 1fr;
+    }
+    
+    .service-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3rem;
+    }
+    .contact-links {
+        text-align: left;
+    }
+}
